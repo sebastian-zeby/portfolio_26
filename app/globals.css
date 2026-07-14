@@ -2,25 +2,131 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #141718;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand colors (from Figma: zebyio_LP) */
+  --color-ink: #000000;
+  --color-charcoal: #141718;
+  --color-primary: #b48dff;
+
+  /* Font families */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-accent), ui-serif, Georgia, serif;
+  --font-mono: var(--font-pt-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid type scale — scales continuously with viewport width between the
+     Figma mobile frame (390px) and desktop frame (1728px), instead of
+     jumping at a single breakpoint. Reuse these tokens for every section. */
+  --text-h1: clamp(4rem, 2.214rem + 7.325vw, 10.125rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.05em;
+
+  --text-h1-alt: clamp(5rem, 2.814rem + 8.969vw, 12.5rem);
+  --text-h1-alt--line-height: 0.8;
+  --text-h1-alt--letter-spacing: -0.05em;
+
+  --text-h2: clamp(3.5rem, 2.334rem + 4.783vw, 7.5rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.05em;
+
+  --text-h2-alt: clamp(4rem, 2.616rem + 5.68vw, 8.75rem);
+  --text-h2-alt--line-height: 1;
+  --text-h2-alt--letter-spacing: -0.05em;
+
+  --text-body-l: clamp(1.125rem, 0.9428rem + 0.7474vw, 1.75rem);
+  --text-body-l--line-height: 1.3;
+  --text-body-l--letter-spacing: -0.03em;
+
+  --text-body-l-alt: clamp(1.375rem, 1.193rem + 0.7474vw, 2rem);
+  --text-body-l-alt--line-height: 1.3;
+  --text-body-l-alt--letter-spacing: -0.03em;
+
+  --text-body-m: 1.125rem;
+  --text-body-m--line-height: 1.4;
+  --text-body-m--letter-spacing: -0.03em;
+
+  --text-body-s: 0.9375rem;
+  --text-body-s--line-height: 1.4;
+  --text-body-s--letter-spacing: -0.03em;
+
+  --text-body-xs: 0.75rem;
+  --text-body-xs--line-height: 1.4;
+  --text-body-xs--letter-spacing: -0.03em;
+
+  /* Letter-spacing, shared across arbitrary font sizes */
+  --tracking-headline: -0.05em;
+  --tracking-body: -0.03em;
+  --tracking-mono: -0.3px;
+
+  /* Radii */
+  --radius-section-sm: 0.5rem;
+  --radius-section-dt: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-pill: 999px;
+
+  /* Section rhythm (page gutter + internal block spacing) — fixed per Figma */
+  --spacing-gutter-sm: 0.5rem;
+  --spacing-gutter-dt: 1.5rem;
+  --spacing-stack-sm: 10rem;
+  --spacing-stack-dt: 15rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Services: sticky stacking-card scroll effect (pure CSS, no JS). */
+.service-card {
+  position: sticky;
+  top: calc(1.25rem + var(--stack-i, 0) * 1.25rem);
+  z-index: calc(10 + var(--stack-i, 0));
+  transform-origin: top center;
+}
+
+@media (min-width: 64rem) {
+  .service-card {
+    top: calc(2rem + var(--stack-i, 0) * 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .service-card {
+      animation: service-card-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry cover 25%;
+    }
+
+    /* Cards stacking on top of a previous one only start sharpening once
+       they've already scrolled ~100px past their entry, i.e. once they've
+       begun overlapping the card underneath. The first card has nothing
+       to overlap, so it keeps the immediate entry-based reveal. */
+    .service-card:not(:first-child) {
+      animation-range: entry 100px cover 25%;
+    }
+  }
+}
+
+@keyframes service-card-reveal {
+  from {
+    filter: blur(16px);
+    opacity: 0.4;
+  }
+  to {
+    filter: blur(0px);
+    opacity: 1;
+  }
 }
