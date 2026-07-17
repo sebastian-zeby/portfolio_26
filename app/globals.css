@@ -130,3 +130,142 @@ body {
     opacity: 1;
   }
 }
+
+/* Featured Work: sticky project slider that scrolls horizontally as the
+   page keeps scrolling down. Fully self-contained inside the Work section
+   (position: sticky, not fixed) — nothing floats out over the sections
+   that follow. Falls back to a plain swipeable/scrollable row when
+   scroll-driven animations aren't supported or the user prefers reduced
+   motion. Card width is a % of the slider container's inline size (matching
+   the Figma ratio of card-width to section-content-width per breakpoint),
+   so cards scale fluidly instead of jumping at a single breakpoint. Defined
+   on a wrapping container (not this element or its own viewport) so the
+   cqw units here don't self-reference the element that establishes them. */
+.work-slider-container {
+  container-type: inline-size;
+}
+
+.work-slider {
+  --card-w: 79cqw;
+  --gap: 16px;
+  --name-row-h: 50px;
+  --image-h: calc(var(--card-w) * 1200 / 1880);
+  --card-box-h: calc(var(--image-h) + 16px + var(--name-row-h));
+  --viewport-h: var(--card-box-h);
+  --track-width: calc(5 * var(--card-w) + 4 * var(--gap));
+}
+
+@media (min-width: 64rem) {
+  .work-slider {
+    --card-w: 56cqw;
+    --gap: 40px;
+    --name-row-h: 34px;
+  }
+}
+
+.work-slider__viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.work-slider__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.work-slider__track {
+  width: max-content;
+}
+
+.work-slider__card {
+  width: var(--card-w);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .work-slider {
+      /* While pinned, give the sticky box a bit more headroom than the
+         card's own content height, so it doesn't feel razor-thin. Note this
+         can't be pushed much further (e.g. towards 100vh) without either
+         reintroducing the exact-80px-gap problem or making the sticky
+         viewport engage before the content above it has fully scrolled
+         out of view — the margin-top compensation below and the trigger
+         point for position:sticky are the same distance, so shrinking one
+         means shrinking the other. Keeping the added headroom modest keeps
+         both correct at once. */
+      --viewport-h: calc(var(--card-box-h) + 3rem);
+      /* The sticky box is taller than the card itself, and the card sits at
+         its bottom (see .work-slider__viewport below) — so without this,
+         the visible gap from the line above to the card would be 80px (the
+         flex gap in Work.tsx) PLUS that extra invisible height. Pull the
+         box up by exactly that extra amount so the card's actual visible
+         top still lands 80px below the line. */
+      margin-top: calc(-1 * (var(--viewport-h) - var(--card-box-h)));
+      view-timeline-name: --work-slider-scroll;
+      view-timeline-axis: block;
+      height: calc(var(--viewport-h) + max(0px, var(--track-width) - 100vw));
+      /* position: sticky; bottom: X only engages while scrolling down if
+         the sticky element sits at the BOTTOM of its (tall) container, with
+         the extra scroll room above it, not below — flex + justify-content
+         pushes the (only) child there without needing a separate spacer. */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .work-slider__viewport {
+      position: sticky;
+      bottom: 1.5rem;
+      height: var(--viewport-h);
+      overflow: hidden;
+      /* Card sits at the bottom of the (now tall) sticky box, so the filler
+         space lives above it and stays pinned together with it, instead of
+         appearing below and breaking the exact bottom offset. */
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .work-slider__track {
+      animation: work-slider-scroll-x linear both;
+      animation-timeline: --work-slider-scroll;
+      /* "contain" is the range during which an oversized subject fully
+         covers the scrollport — i.e. the window during which the sticky
+         viewport is actually pinned. The extra px on top of "contain 0%"
+         is dwell time on the first project before it starts sliding away.
+         (calc()/var() offsets get silently stripped here by the build's CSS
+         minifier, so these are literal px, same workaround as elsewhere.) */
+      animation-range: contain 150px contain 100%;
+    }
+  }
+}
+
+@media (min-width: 64rem) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .work-slider__track {
+        animation-range: contain 250px contain 100%;
+      }
+    }
+  }
+}
+
+@keyframes work-slider-scroll-x {
+  to {
+    transform: translateX(calc(-1 * max(0px, var(--track-width) - 100vw)));
+  }
+}
+
+/* Testimonials: fade the scrollable row's edges instead of a hard clip. */
+.testimonials-scroll {
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 24px,
+    black calc(100% - 24px),
+    transparent
+  );
+}
+
+.testimonials-scroll::-webkit-scrollbar {
+  display: none;
+}
