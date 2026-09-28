@@ -35,10 +35,10 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative aspect-[1622/646] w-full">
+      <div className="relative aspect-[172/64] w-full">
         <Image
-          src="/images/logo-zebyio.svg"
-          alt="zebyio"
+          src="/images/NTB_Logo.png"
+          alt="NTB"
           fill
           className="object-contain brightness-0"
         />

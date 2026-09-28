@@ -1,3 +1,8 @@
+"use client";
+
+import { createRef, useState } from "react";
+
+import { StackedCardReveal } from "./motion/StackedCardReveal";
 import SectionHeader from "./SectionHeader";
 import SectionTitle from "./SectionTitle";
 
@@ -44,6 +49,10 @@ const SERVICES = [
 ];
 
 export default function Services() {
+  const [cardRefs] = useState(() =>
+    SERVICES.map(() => createRef<HTMLDivElement>()),
+  );
+
   return (
     <section
       id="services"
@@ -56,8 +65,10 @@ export default function Services() {
 
       <div className="flex w-full flex-col gap-6">
         {SERVICES.map((service, index) => (
-          <div
+          <StackedCardReveal
             key={service.index}
+            cardRef={cardRefs[index]}
+            prevRef={index > 0 ? cardRefs[index - 1] : null}
             style={{ "--stack-i": index } as React.CSSProperties}
             className="service-card flex w-full flex-col gap-10 rounded-section-dt bg-black p-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:p-12"
           >
@@ -83,7 +94,7 @@ export default function Services() {
                 </li>
               ))}
             </ul>
-          </div>
+          </StackedCardReveal>
         ))}
       </div>
     </section>

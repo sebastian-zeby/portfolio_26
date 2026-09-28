@@ -106,25 +106,47 @@ export default function Work() {
           </div>
         </div>
 
-        <ProjectSlider key={activeTab.id} projects={activeTab.projects} />
+        <ProjectSlider
+          key={activeTab.id}
+          projects={activeTab.projects}
+          isFirstTab={activeTab.id === TABS[0].id}
+        />
       </div>
     </section>
   );
 }
 
-function ProjectSlider({ projects }: { projects: Project[] }) {
+function ProjectSlider({
+  projects,
+  isFirstTab,
+}: {
+  projects: Project[];
+  isFirstTab: boolean;
+}) {
   return (
     <div className="work-slider-container w-full">
       <div className="work-slider">
         <div className="work-slider__viewport rounded-section-dt">
           <div className="work-slider__track flex gap-4 lg:gap-10">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <div
                 key={project.name}
                 className="work-slider__card flex shrink-0 flex-col gap-4 rounded-section-dt bg-charcoal"
               >
                 <div className="aspect-[1880/1200] w-full shrink-0 overflow-hidden rounded-section-dt bg-gradient-to-br from-white/[0.12] via-black to-black">
-                  <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(180,141,255,0.25),transparent_60%)]" />
+                  {isFirstTab && index === 0 ? (
+                    <video
+                      src="/videos/work-preview-test.mov"
+                      className="h-full w-full object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(180,141,255,0.25),transparent_60%)]" />
+                  )}
                 </div>
                 <div className="flex items-center gap-4 lg:gap-10">
                   <span className="shrink-0 font-mono text-lg tracking-mono text-primary lg:text-2xl">

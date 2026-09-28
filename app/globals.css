@@ -74,6 +74,24 @@
   --spacing-gutter-dt: 1.5rem;
   --spacing-stack-sm: 10rem;
   --spacing-stack-dt: 15rem;
+
+  /* Motion — premium ease-out curve + reveal timing, shared across sections.
+     Mirrored as JS constants in app/lib/motion.ts for framer-motion (CSS
+     custom properties can't be read as animation config), keep both in sync. */
+  --ease-premium: cubic-bezier(0.19, 1, 0.22, 1);
+  --duration-reveal: 1100ms;
+  --stagger-reveal: 160ms;
+}
+
+html {
+  /* Anchor-scrolling is animated by SmoothScrollLinks.tsx instead of this
+     property — a custom easing curve reads as noticeably smoother than the
+     browser's fixed native "smooth" easing, and keeping scroll-behavior at
+     its default "auto" here avoids it fighting with the JS-driven scrollTo
+     calls (a browser-smoothed scrollTo racing our own rAF loop causes
+     jank). This still keeps things working with no JS, and for
+     prefers-reduced-motion users where the script intentionally no-ops. */
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -104,18 +122,16 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .service-card {
+    /* Only the first card uses the scroll-linked CSS reveal — it has
+       nothing to overlap, so a simple entry-based fade is enough. Cards 2+
+       need to hold their blur until they overlap the card behind them,
+       which a view-timeline can't express (it only knows the card's own
+       position, not its sibling's) — see StackedCardReveal.tsx, which
+       drives them from real geometry instead. */
+    .service-card:first-child {
       animation: service-card-reveal linear both;
       animation-timeline: view(block);
       animation-range: entry cover 25%;
-    }
-
-    /* Cards stacking on top of a previous one only start sharpening once
-       they've already scrolled ~100px past their entry, i.e. once they've
-       begun overlapping the card underneath. The first card has nothing
-       to overlap, so it keeps the immediate entry-based reveal. */
-    .service-card:not(:first-child) {
-      animation-range: entry 100px cover 25%;
     }
   }
 }

@@ -15,13 +15,13 @@ export default function Header() {
   const [language, setLanguage] = useState<"EN" | "DE">("EN");
 
   return (
-    <div className="relative flex w-full items-center justify-between rounded-2xl py-2 drop-shadow-[0_0_8px_rgba(75,36,248,0.15)] lg:p-4">
+    <div className="relative z-20 flex w-full items-center justify-between rounded-2xl py-2 drop-shadow-[0_0_8px_rgba(75,36,248,0.15)] lg:p-4">
       <a href="#top" className="flex items-start pt-[3px]">
         <Image
-          src="/images/logo-zebyio.svg"
-          alt="zebyio"
-          width={83}
-          height={40}
+          src="/images/NTB_Logo.png"
+          alt="NTB"
+          width={172}
+          height={64}
           className="h-8 w-auto lg:h-10"
           priority
         />
