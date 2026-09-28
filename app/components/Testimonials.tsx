@@ -4,17 +4,17 @@ import SectionTitle from "./SectionTitle";
 const TESTIMONIALS = [
   {
     quote:
-      "„Basti's creative Work perfectly complements our analytical and conceptual work. The simple ping pong of creative ideas and execution works very efficiently and creates even more value to our projects. Basti is incredibly fast, responsible and at the same time very accurate. It's a lot of fun working with him.“",
+      "„NTB's creative work perfectly complements our analytical and conceptual work. The simple ping pong of creative ideas and execution works very efficiently and creates even more value to our projects. NTB is incredibly fast, responsible and at the same time very accurate. It's a lot of fun working with them.“",
     author: "Johannes Altmann, CEO of Shoplupe & Pinops",
   },
   {
     quote:
-      "„Dealing with digital business for more than 20 years on both sides – agency & industry – Becks has been the UX constant for many of these years in various projects. Always reliable, ahead of time and fun to work with.“",
+      "„Dealing with digital business for more than 20 years on both sides – agency & industry – NTB has been the UX constant for many of these years in various projects. Always reliable, ahead of time and fun to work with.“",
     author: "Dr. Tina Severa, Head of Digital Health",
   },
   {
     quote:
-      "„Outstanding design expertise, absolute reliability, and remarkable proactivity. Sebastian consistently delivers highest-quality results that regularly exceed expectations. His work has been to our complete and unreserved satisfaction.“",
+      "„Outstanding design expertise, absolute reliability, and remarkable proactivity. NTB consistently delivers highest-quality results that regularly exceed expectations. Their work has been to our complete and unreserved satisfaction.“",
     author: "Sebastian Hermans, CEO 120 Ventures GmbH",
   },
 ];

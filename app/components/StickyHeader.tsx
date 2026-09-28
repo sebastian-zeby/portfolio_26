@@ -28,23 +28,25 @@ export default function StickyHeader() {
   return (
     <div
       aria-hidden={!visible}
-      className={`fixed inset-x-0 top-6 z-50 hidden justify-center transition-all duration-300 lg:flex ${
+      className={`fixed inset-x-0 top-6 z-50 hidden justify-center transition-all duration-300 md:flex ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none -translate-y-4 opacity-0"
       }`}
     >
-      <nav className="flex items-center gap-8 rounded-pill bg-charcoal px-8 py-4 drop-shadow-[0_0_8px_rgba(75,36,248,0.15)]">
+      <nav className="flex items-center gap-4 rounded-pill bg-charcoal px-4 py-2.5 drop-shadow-[0_0_8px_rgba(75,36,248,0.15)] lg:gap-8 lg:px-8 lg:py-4">
         {NAV_LINKS.map((link) => (
           <a
             key={link.index}
             href={link.href}
-            className="flex items-center gap-2 text-white"
+            className="flex items-center gap-1.5 text-white lg:gap-2"
           >
-            <span className="font-mono text-xs tracking-mono text-primary">
+            <span className="font-mono text-[10px] tracking-mono text-primary lg:text-xs">
               / {link.index}
             </span>
-            <span className="font-sans text-lg tracking-body">{link.label}</span>
+            <span className="font-sans text-sm tracking-body lg:text-lg">
+              {link.label}
+            </span>
           </a>
         ))}
       </nav>

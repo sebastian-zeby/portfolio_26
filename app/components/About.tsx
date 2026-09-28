@@ -19,12 +19,12 @@ export default function About() {
 
       <div className="relative flex w-full flex-col gap-10 lg:gap-20">
         <SectionHeader index="01" label="About" />
-        <SectionTitle start="About" end="Me" />
+        <SectionTitle start="About" end="Us" />
       </div>
 
       <p className="relative w-full text-body-l text-white md:ml-auto md:w-[70%] lg:ml-auto lg:w-auto lg:max-w-[803px]">
         <span>
-          I design digital experiences that bridge the gap between{" "}
+          We design digital experiences that bridge the gap between{" "}
         </span>
         <span className="font-serif text-body-l-alt italic text-primary">
           premium aesthetics
@@ -34,9 +34,9 @@ export default function About() {
           business growth
         </span>
         <span>
-          . With over a decade of design leadership, I don’t just shape
-          visuals—I bring deep strategic intuition to the table. I actively
-          collaborate on your core product mechanics, leveraging my
+          . With over a decade of design leadership, we don’t just shape
+          visuals—we bring deep strategic intuition to the table. We actively
+          collaborate on your core product mechanics, leveraging our
           experience to challenge assumptions and elevate the product itself.
         </span>
       </p>

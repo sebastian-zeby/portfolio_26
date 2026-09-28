@@ -11,7 +11,7 @@ const SERVICES = [
     index: "02.1",
     title: "Digital Product & UX/UI Design",
     description:
-      "End-to-end digital design with no boundaries. I design digital experiences across any platform, medium, or industry—from complex software architectures, SaaS platforms, and mobile apps to premium e-commerce storefronts, high-converting landing pages, and comprehensive design systems. No matter the product, I translate user needs into intuitive, pixel-perfect, and highly scalable interfaces.",
+      "End-to-end digital design with no boundaries. We design digital experiences across any platform, medium, or industry—from complex software architectures, SaaS platforms, and mobile apps to premium e-commerce storefronts, high-converting landing pages, and comprehensive design systems. No matter the product, we translate user needs into intuitive, pixel-perfect, and highly scalable interfaces.",
     items: [
       "Web & Mobile Applications",
       "SaaS & Complex Software",
@@ -24,7 +24,7 @@ const SERVICES = [
     index: "02.2",
     title: "Brand Identity & Visual Communication",
     description:
-      "Holistic graphic design backed by over a decade of industry expertise. I build cohesive visual ecosystems that elevate companies across all touchpoints. From initial logo creation and full corporate branding to high-end investor pitch decks, corporate print materials, and high-performing social media ad creatives. I deliver a unified, premium aesthetic that commands attention.",
+      "Holistic graphic design backed by over a decade of industry expertise. We build cohesive visual ecosystems that elevate companies across all touchpoints. From initial logo creation and full corporate branding to high-end investor pitch decks, corporate print materials, and high-performing social media ad creatives. We deliver a unified, premium aesthetic that commands attention.",
     items: [
       "Brand Strategy & Logos",
       "Corporate Identity (CI)",
@@ -37,7 +37,7 @@ const SERVICES = [
     index: "02.3",
     title: "Design-to-Code & Low-Code Production",
     description:
-      "Bringing custom designs to life as fully functional, production-ready products. I bridge the traditional gap between design and engineering by building web applications and MVPs from scratch. Utilizing advanced low-code environments, I implement custom database structures, logic workflows, and integrations, delivering a seamless, live product without compromising a single pixel of design.",
+      "Bringing custom designs to life as fully functional, production-ready products. We bridge the traditional gap between design and engineering by building web applications and MVPs from scratch. Utilizing advanced low-code environments, we implement custom database structures, logic workflows, and integrations, delivering a seamless, live product without compromising a single pixel of design.",
     items: [
       "Design-to-Code Workflows",
       "MVP & Web App Development",

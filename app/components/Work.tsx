@@ -24,7 +24,7 @@ const TABS: Tab[] = [
     descriptionTitle:
       "Created over the past two years within a fast-paced Venture Studio ecosystem.",
     descriptionBody:
-      "These projects showcase a data-driven, design-led validation workflow. Taking raw startup concepts, I conducted target audience research, established cohesive corporate identities (CI), and designed high-conversion performance landing pages to live-test market demand. By evaluating real user behavior and uncovering what the customer truly needs, we iterated rapidly to transform validated insights into polished, market-ready MVPs.",
+      "These projects showcase a data-driven, design-led validation workflow. Taking raw startup concepts, we conducted target audience research, established cohesive corporate identities (CI), and designed high-conversion performance landing pages to live-test market demand. By evaluating real user behavior and uncovering what the customer truly needs, we iterated rapidly to transform validated insights into polished, market-ready MVPs.",
     projects: [
       { year: "2026", name: "Junnto — The Voice AI Damage Claim Advisor" },
       { year: "2026", name: "Lumio — AI-Powered Energy Tariff Switching" },
@@ -82,13 +82,13 @@ export default function Work() {
       <div className="flex w-full flex-col gap-20">
         <div className="flex w-full flex-col gap-10 border-b border-white/[0.16] pb-10 lg:gap-20 lg:pb-16">
           <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
-            <div className="flex flex-1 flex-wrap gap-3">
+            <div className="work-tabs-scroll flex flex-1 gap-2 overflow-x-auto lg:flex-wrap lg:gap-3">
               {TABS.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTabId(tab.id)}
-                  className={`shrink-0 whitespace-nowrap rounded-pill px-6 py-4 text-left text-body-m tracking-body transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-pill px-4 py-2.5 text-left text-body-s tracking-body transition-colors lg:px-6 lg:py-4 lg:text-body-m ${
                     tab.id === activeTabId
                       ? "bg-white text-black"
                       : "bg-white/[0.08] text-white hover:bg-white/[0.14]"

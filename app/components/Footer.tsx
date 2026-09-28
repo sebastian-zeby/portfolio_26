@@ -18,7 +18,7 @@ export default function Footer() {
 
         <div className="flex w-full flex-wrap items-center justify-between gap-4 whitespace-nowrap">
           <span className="font-mono text-xs tracking-mono text-charcoal lg:text-base">
-            ©2026 All Rights Reserved - zeby.io
+            ©2026 All Rights Reserved - NotTooBad OÜ
           </span>
 
           <div className="flex items-center gap-6">
@@ -35,9 +35,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative aspect-[172/64] w-full">
+      <div className="relative aspect-[3264/1666] w-full">
         <Image
-          src="/images/NTB_Logo.png"
+          src="/images/NTB_Logo_Footer.png"
           alt="NTB"
           fill
           className="object-contain brightness-0"

@@ -254,6 +254,40 @@ body {
   }
 }
 
+/* Below lg, --track-width dwarfs the viewport (cards are 79cqw each, five of
+   them), so `max(0px, var(--track-width) - 100vw)` inflates .work-slider's
+   height far beyond what's needed — most of it sits *above* the
+   bottom-anchored sticky card (see justify-content: flex-end above), which
+   is scroll distance the user has to get through before the first card even
+   starts moving. Pin the height to a fixed, viewport-relative budget instead
+   so that distance — and the dead scroll after the slide finishes — stays
+   short regardless of how wide the full track is. Card sizing, the sticky
+   offset and the margin-top compensation above are untouched. */
+@media (max-width: 63.9375rem) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .work-slider {
+        height: calc(100svh + 320px);
+      }
+
+      .work-slider__track {
+        /* "contain" only starts once .work-slider fully covers the
+           viewport — but the sticky card is already visible well before
+           that, mid-way through "entry" (it's bottom-anchored, so it
+           reveals as the section's bottom portion scrolls up into view).
+           A fixed px offset (not a %) from entry's start, because that
+           distance is set by the card's own height + the sticky offset —
+           both fixed regardless of device viewport height — while entry's
+           *length* is exactly the viewport height, so the equivalent %
+           shifts around per device and drifts out of sync. 350px holds
+           card 1 fully settled in for a bit before it starts sliding away,
+           instead of moving right as it finishes settling. */
+        animation-range: entry 350px contain 100%;
+      }
+    }
+  }
+}
+
 @media (min-width: 64rem) {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
@@ -283,5 +317,16 @@ body {
 }
 
 .testimonials-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Work: tab pills scroll horizontally below lg instead of wrapping, since
+   "Branding & Communication" doesn't fit next to the others at mobile/tablet
+   widths even at the smaller size used there. */
+.work-tabs-scroll {
+  scrollbar-width: none;
+}
+
+.work-tabs-scroll::-webkit-scrollbar {
   display: none;
 }

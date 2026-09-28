@@ -25,10 +25,10 @@ export default function Contact() {
           E-mail
         </span>
         <a
-          href="mailto:hey@zeby.io"
+          href="mailto:hello@n2bad.com"
           className="text-h2 text-right font-sans font-light text-white transition-colors hover:text-primary"
         >
-          hey@zeby.io
+          hello@n2bad.com
         </a>
       </div>
     </section>
