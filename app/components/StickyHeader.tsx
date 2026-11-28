@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 const NAV_LINKS = [
   { index: "01", label: "About", href: "#about" },
   { index: "02", label: "Services", href: "#services" },
-  { index: "03", label: "Work", href: "#work" },
-  { index: "04", label: "Testimonials", href: "#testimonials" },
-  { index: "05", label: "Contact", href: "#contact" },
+  // { index: "03", label: "Work", href: "#work" }, — hidden for now
+  { index: "03", label: "Testimonials", href: "#testimonials" },
+  { index: "04", label: "Contact", href: "#contact" },
 ];
 
 export default function StickyHeader() {

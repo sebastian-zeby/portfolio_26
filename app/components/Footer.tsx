@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const FOOTER_LINKS = [
-  { label: "Terms of use", href: "#" },
-  { label: "Privacy policy", href: "#" },
-  { label: "Cookies policy", href: "#" },
+  { label: "Legal notice", href: "/legal-notice" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Cookies policy", href: "/cookies" },
+  { label: "Terms of use", href: "/terms" },
 ];
 
 export default function Footer() {
@@ -21,15 +23,15 @@ export default function Footer() {
             ©2026 All Rights Reserved - NotTooBad OÜ
           </span>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {FOOTER_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="font-sans text-[15px] tracking-body text-charcoal underline underline-offset-4 lg:text-lg"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

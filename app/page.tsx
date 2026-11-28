@@ -6,7 +6,9 @@ import Services from "./components/Services";
 import SmoothScrollLinks from "./components/SmoothScrollLinks";
 import StickyHeader from "./components/StickyHeader";
 import Testimonials from "./components/Testimonials";
-import Work from "./components/Work";
+// Work section is hidden for now — re-enable by restoring this import, the
+// <Work /> line below and the "Work" entries in Header/StickyHeader nav.
+// import Work from "./components/Work";
 
 export default function Home() {
   return (
@@ -16,7 +18,7 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
-      <Work />
+      {/* <Work /> */}
       <Testimonials />
       <Contact />
       <Footer />

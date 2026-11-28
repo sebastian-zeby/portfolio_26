@@ -8,7 +8,7 @@ export default function Contact() {
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_15%,rgba(180,141,255,0.2),transparent_55%)]" />
 
-      <SectionHeader index="05" label="Contact" />
+      <SectionHeader index="04" label="Contact" />
 
       <div className="relative flex w-full flex-col items-center text-white">
         <p className="w-full text-h1 font-sans font-light">Let&apos;s create</p>

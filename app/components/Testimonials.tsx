@@ -26,7 +26,7 @@ export default function Testimonials() {
       className="flex w-full flex-col items-start gap-stack-sm rounded-section-sm bg-charcoal p-4 lg:gap-stack-dt lg:rounded-section-dt lg:p-6"
     >
       <div className="flex w-full flex-col gap-10 lg:gap-20">
-        <SectionHeader index="04" label="Testimonials" />
+        <SectionHeader index="03" label="Testimonials" />
         <SectionTitle start="Client" end="Feedback" />
       </div>
 
